@@ -1,0 +1,125 @@
+* {
+    margin: 0;
+    box-sizing: border-box;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body{
+    display: flex;
+    justify-content: center;
+}
+.main-container{
+    display: flex;
+    flex-direction:row;
+    margin: 70px;
+    width:60%;
+    border-radius: 10px;
+    align-self: center;
+    height: 600px;
+      
+}
+.first-half{
+    display: flex;
+    align-items: center;
+    padding-top: 120px;
+    flex-direction: column;
+    width: 50%;
+border-top-left-radius: 20px;
+border-bottom-left-radius: 20px;
+    background-color: rgb(255, 255, 255);
+    padding-bottom: 120px;
+      box-shadow: 10px black;
+     box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+
+}
+
+.second-half{
+    background: linear-gradient(135deg, #007BFF 0%, #FF4500 100%);
+  color: white;
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    border-bottom-right-radius: 20px;
+    border-top-right-radius: 20px;
+}
+.btn-signup{
+    border-color: aliceblue;
+background-color: transparent;
+    padding: 10px 30px 10px 30px;
+    border-radius: 30px;
+}
+.social-logo{
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+.logo{
+    border-radius: 6px;
+    padding: 2px;
+    color: black;
+    border: 1px solid black;
+    background-color: aliceblue;
+}
+input{
+     width: 70%;            
+    border-radius: 10px;
+    border: none;
+    background-color: whitesmoke;
+    height: 26px;
+    padding-left: 10px;
+    margin: 10px auto;     
+    display: block;        
+    outline-color: #ff3f34;
+}
+p{
+    font-size: 10px;
+}
+
+.detail{
+    width: 100%;
+
+    
+}
+#forgot-password{
+    text-decoration: none;
+    margin-top: 20px;
+    font-size: 10px;
+}
+.btn-signin{
+ border-color: rgb(226, 229, 231);
+background-color:  #ff3f34;
+color: aliceblue;
+    padding: 10px 30px 10px 30px;
+    border-radius: 30px;
+    margin-top: 10px;
+}
+form a{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+form button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+@media(max-width:765px){
+   .detail{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+   }
+   input{
+  margin-left: 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 30px;
+   }
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="signup.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+
+<body>
+  <div class="main-container">
+    <div class="first-half">
+      <h1 style="margin: 0px">Welcome Back!</h1>
+      <p>Enter your personal details to use all site features</p>
+      <a href="login.html">
+        <button class="btn-signIn">Sign In</button>
+      </a>
+    </div>
+    <div class="second-half">
+      <h1>Sign Up</h1>
+      <div class="detail">
+        <form action="Singup.php" method="POST">
+          <div class="input-container">
+            <label for="Name">Full Name:</label>
+            <input type="text" placeholder="name" id="Name" name="Name" />
+            <label for="Email">Email Address:</label>
+            <input type="email" placeholder="name@example.com" id="Email" name="Email" />
+            <label for="Password">Password:</label>
+            <input type="password" placeholder="Create a strong password" id="Password" name="Password" />
+            <label for="Confirm-Password">Confirm-Password</label>
+            <input type="password" placeholder="Confirm your password" id="Confirm_Password" name="Confirm_Password" />
+          </div>
+          <div class="btn-container">
+            <button class="btn-signup" name="signup" type="submit">Sign Up</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="auth2.js"></script>
+</body>
+
+</html>

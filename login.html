@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="main-container">
+      <div class="first-half">
+        <h1>Sign In</h1>
+        <div class="social-logo">
+          <a href="" class="logo">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="" class="logo">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a href="" class="logo">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+        </div>
+        <p>or use your email password</p>
+        <div class="detail">
+      <form action="login.php" method="POST">
+
+              <input type="email"  name="email" placeholder="Email" />
+              <input type="Password" name="password" placeholder="Password" />
+             <a href="" id="forgot-password">Forgot Your Password?</a>
+      <button class="btn-signin" name="login" tyoe="submit">Sign In</button>
+          </form>
+        </div>
+        
+      </div>
+      <div class="second-half">
+        <h1>Hello, Friend!</h1>
+        <p>Register with your personal details to use all site features</p>
+        <a href="signup.html">
+          <button class="btn-signup">Sign Up</button>
+        </a>
+      </div>
+    </div>
+    <script src="authentication.js"></script>
+
+  </body>
+</html>

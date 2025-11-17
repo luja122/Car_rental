@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>All Vehicles - NepalWheels</title>
+   <link rel="stylesheet" href="index-2.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <style>
+      .page-header {
+         background: linear-gradient(135deg, #007BFF 0%, #FF4500 100%);
+         color: white;
+         padding: 80px 20px 40px;
+         text-align: center;
+      }
+      .welcome-msg {
+         display: inline-block;
+         background: rgba(255, 255, 255, 0.2);
+         padding: 10px 20px;
+         border-radius: 10px;
+         margin-bottom: 20px;
+      }
+      .sort-container {
+         text-align: center;
+         margin: 30px 0;
+      }
+      .sort-container select {
+         padding: 10px 20px;
+         border-radius: 5px;
+         border: 1px solid #ddd;
+         font-size: 16px;
+         cursor: pointer;
+      }
+   </style>
+</head>
+
+<body>
+   <nav style="background: #2f3640; padding: 15px;">
+      <a href="customer_dashboard.php" id="main-logo" style="color: white;">NepalWheels</a>
+      <div id="nav-text">
+         
+         <a href="customer_dashboard.php" style="color: white;">Home</a>
+         <a href="vehicle.php" style="color: white;">Vehicles</a>
+         <a href="my_rentals.php" style="color: white;">My Rentals</a>
+         <a href="Aboutus.html" style="color: white;">AboutUs</a>
+         <a href="contact.html" style="color: white;">Contact</a>
+         <a href="logout.php"><button>Logout</button></a>
+         
+      </div>
+   </nav>
+
+   <div class="page-header">
+      <div class="welcome-msg">
+         <i class="fas fa-user"></i> Hello, <?php echo htmlspecialchars($username); ?>!
+      </div>
+      <h1 style="font-size: 40px; margin: 20px 0;">All Available Vehicles</h1>
+      <p style="font-size: 18px;">Find your perfect ride for exploring Nepal</p>
+   </div>
+
+   <div class="sort-container">
+      <label for="sort"><strong>Sort by:</strong> </label>
+      <select id="sort" onchange="window.location.href='vehicle.php?sort=' + this.value">
+         <option value="">Select</option>
+         <option value="price_low" <?php echo (isset($_GET['sort']) && $_GET['sort'] == 'price_low') ? 'selected' : ''; ?>>Price: Low to High</option>
+         <option value="price_high" <?php echo (isset($_GET['sort']) && $_GET['sort'] == 'price_high') ? 'selected' : ''; ?>>Price: High to Low</option>
+         <option value="seats" <?php echo (isset($_GET['sort']) && $_GET['sort'] == 'seats') ? 'selected' : ''; ?>>Most Seats</option>
+      </select>
+   </div>
+
+   <div class="Vehicle-container" style="margin-bottom: 60px;">
+      <?php if ($vehicles_result->num_rows > 0): ?>
+         <?php while($vehicle = $vehicles_result->fetch_assoc()): ?>
+            <div class="vehicle-details">
+               <img src="<?php echo htmlspecialchars($vehicle['image_url']); ?>" alt="" class="vehicle-image">
+               <h3 style="color: #ff3f34;"><?php echo htmlspecialchars($vehicle['brand'] . ' ' . $vehicle['model']); ?></h3>
+               <h3 style="color: #ff3f34;">Rs <?php echo number_format($vehicle['price_per_day']); ?> / day</h3>
+               <div class="vehicle-icon">
+                  <span><i class="fas fa-car"></i> <?php echo htmlspecialchars($vehicle['vehicle_type']); ?></span>
+                  <span><i class="fas fa-user"></i> <?php echo $vehicle['seats']; ?> Seats</span>
+                  <span><i class="fas fa-gas-pump"></i> <?php echo htmlspecialchars($vehicle['fuel_type']); ?></span>
+               </div>
+               <a href="rent_vehicle.php?id=<?php echo $vehicle['id']; ?>"><button class="btn1">Book Now</button></a>
+            </div>
+         <?php endwhile; ?>
+      <?php else: ?>
+         <p style="text-align: center; width: 100%; padding: 40px;">No vehicles available at the moment.</p>
+      <?php endif; ?>
+   </div>
+
+   <footer>
+      <div class="container">
+         <div class="footer-content">
+            <div class="footer-section">
+               <h3>NepalWheels</h3>
+               <p>Your trusted car rental partner in Nepal.</p>
+               <div class="social-icons">
+                  <a href="#"><i class="fab fa-facebook"></i></a>
+                  <a href="#"><i class="fab fa-twitter"></i></a>
+                  <a href="#"><i class="fab fa-instagram"></i></a>
+                  <a href="#"><i class="fab fa-linkedin"></i></a>
+               </div>
+            </div>
+
+            <div class="footer-section">
+               <h3>Quick Links</h3>
+               <ul class="footer-links">
+                  <li><a href="customer_dashboard.php">Home</a></li>
+                  <li><a href="vehicle.php">Vehicles</a></li>
+                  <li><a href="my_rentals.php">My Rentals</a></li>
+                  <li><a href="Aboutus.html">About Us</a></li>
+                  <li><a href="contact.html">Contact</a></li>
+               </ul>
+            </div>
+
+            <div class="footer-section">
+               <h3>Contact Us</h3>
+               <p><i class="fas fa-map-marker-alt"></i> New Baneswor, Kathmandu, Nepal</p>
+               <p><i class="fas fa-phone"></i> +977 1 4782365</p>
+               <p><i class="fas fa-envelope"></i> info@nepalwheels.com</p>
+            </div>
+         </div>
+
+         <div class="copyright">
+            <p>&copy; 2023 NepalWheels. All rights reserved.</p>
+         </div>
+      </div>
+   </footer>
+</body>
+</html>
